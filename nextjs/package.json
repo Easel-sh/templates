@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "is-even": "^1.0.0",
-    "is-odd": "^3.0.1",
     "next": "16.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
