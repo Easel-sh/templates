@@ -1,0 +1,38 @@
+{
+  "name": "gesso",
+  "version": "0.0.0",
+  "private": true,
+  "description": "gesso.easel.sh: showcase for Easel's design system",
+  "dependencies": {
+    "@base-ui/react": "^1.5.0",
+    "@easel-sh/pricing": "*",
+    "@paralleldrive/cuid2": "github:paralleldrive/cuid2",
+    "brand": "*",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "framer-motion": "^12.40.0",
+    "geist": "^1.7.2",
+    "kleur": "^4.1.5",
+    "lucide-react": "0.574.0",
+    "motion": "^12.40.0",
+    "ms": "^2.1.3",
+    "nanoid": "^5.1.16",
+    "next": "^16.4.6",
+    "next-themes": "^0.4.6",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "recharts": "^3.8.1",
+    "shiki": "^3.23.0",
+    "tailwind-merge": "^3.6.0",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "^4",
+    "tw-animate-css": "^1.4.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@easel-sh/edge-middleware-lambda",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/compose.d.ts",
+      "import": "./dist/compose.js"
+    },
+    "./handler.cjs": "./dist/handler.cjs",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@easel-sh/edge-middleware-core": "*",
+    "adm-zip": "^0.5.17"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/node": "^20.19.43",
+    "esbuild": "0.25.12",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

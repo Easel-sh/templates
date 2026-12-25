@@ -1,0 +1,15 @@
+{
+  "name": "@easel/infrastructure",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pulumi infrastructure setup scripts for Easel platform bootstrap",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@pulumi/aws": "^7.34.0",
+    "@pulumi/pulumi": "^3.246.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20"
+  }
+}

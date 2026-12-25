@@ -1,0 +1,22 @@
+{
+  "name": "brand",
+  "version": "0.0.1",
+  "private": true,
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/geist-colors.css": "./styles/geist-colors.css",
+    "./geist-colors.css": "./styles/geist-colors.css",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "styles",
+    "assets",
+    "src"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}

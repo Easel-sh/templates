@@ -1,0 +1,3 @@
+{
+  "buildCommand": "node installprof.mjs; next build"
+}

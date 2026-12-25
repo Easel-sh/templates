@@ -1,0 +1,21 @@
+{
+  "name": "@easel-sh/pricing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

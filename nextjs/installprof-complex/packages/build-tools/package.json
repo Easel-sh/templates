@@ -1,0 +1,25 @@
+{
+  "name": "@easel-sh/build-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build sandbox tools: deployment manifest generation and function packaging",
+  "type": "module",
+  "bin": {
+    "easel-build": "./dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@easel-sh/sdk": "*",
+    "@types/node": "^20.19.43",
+    "@types/semver": "^7.7.1",
+    "esbuild": "^0.27.7",
+    "semver": "^7.8.5",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

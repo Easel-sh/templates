@@ -1,0 +1,17 @@
+{
+  "name": "@easel-sh/fluid-runtime-edge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Language-side Fluid IPC runtime for Vercel Edge bundles (EdgeRuntime via edge-middleware-core)",
+  "dependencies": {
+    "@easel-sh/edge-middleware-core": "*",
+    "edge-runtime": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7"
+  }
+}

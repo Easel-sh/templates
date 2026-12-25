@@ -1,0 +1,41 @@
+{
+  "name": "easel-sh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Easel.sh monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tests/platform"
+  ],
+  "devDependencies": {
+    "@better-auth/core": "1.7.18",
+    "@better-auth/utils": "0.5.1",
+    "better-auth": "1.7.18",
+    "is-even": "^1.0.0",
+    "oxlint": "1.87.0",
+    "oxlint-tsgolint": "7.0.2003",
+    "patch-package": "^8.0.1",
+    "turbo": "latest",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=9.0.0"
+  },
+  "packageManager": "npm@10.9.8",
+  "overrides": {
+    "@zenstackhq/better-auth": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-better-auth-3.9.1.tgz",
+    "@zenstackhq/cli": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-cli-3.9.1.tgz",
+    "@zenstackhq/client-helpers": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-client-helpers-3.9.1.tgz",
+    "@zenstackhq/common-helpers": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-common-helpers-3.9.1.tgz",
+    "@zenstackhq/language": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-language-3.9.1.tgz",
+    "@zenstackhq/orm": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-orm-3.9.1.tgz",
+    "@zenstackhq/plugin-policy": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-plugin-policy-3.9.1.tgz",
+    "@zenstackhq/schema": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-schema-3.9.1.tgz",
+    "@zenstackhq/sdk": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-sdk-3.9.1.tgz",
+    "@zenstackhq/server": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-server-3.9.1.tgz",
+    "@zenstackhq/tanstack-query": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-tanstack-query-3.9.1.tgz",
+    "@zenstackhq/zod": "https://github.com/Seanw265/zenstack/releases/download/test-key-directed-3.9.1-fix3/zenstackhq-zod-3.9.1.tgz"
+  }
+}
