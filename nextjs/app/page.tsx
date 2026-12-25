@@ -76,3 +76,4 @@ export default function Home() {
 // bench drive-build-cache d1-warm-simple-w1 2026-12-25T09:01:41Z
 // bench drive-build-cache d1-warm-simple-w2 2026-12-25T09:05:38Z
 // bench drive-build-cache d1-warm-simple-w3 2026-12-25T09:07:20Z
+// bench drive-build-cache d1-warm-simple-w4 2026-12-25T09:09:05Z
