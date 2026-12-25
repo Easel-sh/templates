@@ -8,7 +8,8 @@
 // Per run: wall, cores used (cgroup cpu.stat), /proc/stat user/system/iowait/steal per second,
 // peak RSS of the installer process, lowest MemAvailable, and the longest child processes
 // (install scripts) seen after the unpack.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { Worker as WorkerThread } from "node:worker_threads";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -320,6 +321,45 @@ try {
       if (r.code === 0) compare(label, ref, hashTree(out), skipPkgs, scripted);
       P(`${label}: tree removed in ${(rmTimed(out) / 1000).toFixed(1)} s`);
     }
+    // Dirty limits: the same 4-worker extract, then a fixed CPU+memory step (as `next build` would
+    // run while the rest is written), then a timed sync; at the guest's limits, then at 60/5.
+    const vm = (n) => (read(`/proc/sys/vm/${n}`) || "?").trim();
+    const sysctl = (args) => {
+      const r = spawnSync("sudo", ["-n", "sysctl", "-w", ...args], { encoding: "utf8", timeout: 20000 });
+      return r.status === 0 ? "ok" : `refused (${(r.stderr || r.error?.message || "").trim().slice(0, 120)})`;
+    };
+    const original = ["dirty_ratio", "dirty_background_ratio", "dirty_bytes", "dirty_background_bytes"].map((n) => [n, vm(n)]);
+    const cpuStep = () => new Promise((resolve) => {
+      const t0 = Date.now();
+      const src = `const { workerData, parentPort } = require("node:worker_threads"); const c = require("node:crypto");
+        const hold = Buffer.alloc(256 * 1024 * 1024, 1); for (let i = 0; i < 24; i++) c.pbkdf2Sync("x" + i + workerData, "salt", 40000, 64, "sha512");
+        parentPort.postMessage(hold.length);`;
+      let left = 4;
+      for (let i = 0; i < 4; i++) {
+        const w = new WorkerThread(src, { eval: true, workerData: i });
+        w.on("message", () => {}); w.on("error", () => {}); w.on("exit", () => { if (--left === 0) resolve(Date.now() - t0); });
+      }
+    });
+    for (const [label, args] of [["D-default", null], ["D-60-5", ["vm.dirty_background_ratio=5", "vm.dirty_ratio=60"]]]) {
+      if (left() < 3 * 60_000) { P(`${label}: skipped, out of time`); continue; }
+      const setting = args ? sysctl(args) : "unchanged";
+      if (args && setting !== "ok") { P(`${label}: sysctl ${setting}; skipped`); continue; }
+      const out = `/tmp/ip-${label}`;
+      rmTimed(out);
+      const dirtyBefore = Number((read("/proc/meminfo") || "").match(/Dirty:\s+(\d+)/)?.[1] ?? 0);
+      const r = await run(label, "node", [PROTO, "workers", "/tmp/ip-plan.json", tgz, out], base, here);
+      const dirtyAfter = Number((read("/proc/meminfo") || "").match(/Dirty:\s+(\d+)/)?.[1] ?? 0);
+      const cpuMs = await cpuStep();
+      const ts = Date.now();
+      spawnSync("sync", [], { timeout: 300000 });
+      const syncMs = Date.now() - ts;
+      const line = r.out.split("\n").find((l) => l.startsWith("{"));
+      report(r, `| vm ${["dirty_ratio", "dirty_background_ratio"].map((n) => `${n}=${vm(n)}`).join(" ")} (sysctl ${setting}) | Dirty ${Math.round(dirtyBefore / 1024)}→${Math.round(dirtyAfter / 1024)} MB at extract end | CPU+mem step ${(cpuMs / 1000).toFixed(1)} s | then sync ${(syncMs / 1000).toFixed(1)} s | ${line || ""}`);
+      P(`${label}: tree removed in ${(rmTimed(out) / 1000).toFixed(1)} s`);
+      spawnSync("sync", [], { timeout: 300000 });
+    }
+    const restore = original.filter(([n, v]) => v !== "?" && !(n.endsWith("bytes") && v === "0")).map(([n, v]) => `vm.${n}=${v}`);
+    P(`dirty limits restored: ${sysctl(restore)} → ${["dirty_ratio", "dirty_background_ratio", "dirty_bytes"].map((n) => `${n}=${vm(n)}`).join(" ")}`);
     rmTimed(tgz);
   }
 } catch (e) {
