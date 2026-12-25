@@ -1,0 +1,21 @@
+{
+  "name": "@easel/framework-detection",
+  "version": "0.1.0",
+  "description": "Framework detection and options for Easel platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@vercel/fs-detectors": "^5.19.1",
+    "@vercel/frameworks": "^3.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "vitest": "^4.1.9"
+  },
+  "peerDependencies": {
+    "typescript": "^6 || ^7"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "@easel-sh/cdn-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deployment state shared by the build worker and the control plane: the build queue, manifests, aliases, production traffic, deployment webhook events",
+  "exports": {
+    "./aliases": {
+      "types": "./src/aliases.ts",
+      "import": "./src/aliases.ts",
+      "default": "./src/aliases.ts"
+    },
+    "./manifest-store": {
+      "types": "./src/manifest-store.ts",
+      "import": "./src/manifest-store.ts",
+      "default": "./src/manifest-store.ts"
+    },
+    "./production-traffic": {
+      "types": "./src/production-traffic.ts",
+      "import": "./src/production-traffic.ts",
+      "default": "./src/production-traffic.ts"
+    },
+    "./production-traffic-recency": {
+      "types": "./src/production-traffic-recency.ts",
+      "import": "./src/production-traffic-recency.ts",
+      "default": "./src/production-traffic-recency.ts"
+    },
+    "./deploy-gate": {
+      "types": "./src/deploy-gate.ts",
+      "import": "./src/deploy-gate.ts",
+      "default": "./src/deploy-gate.ts"
+    },
+    "./deployment-meta": {
+      "types": "./src/deployment-meta.ts",
+      "import": "./src/deployment-meta.ts",
+      "default": "./src/deployment-meta.ts"
+    },
+    "./webhooks/emit": {
+      "types": "./src/webhooks/emit.ts",
+      "import": "./src/webhooks/emit.ts",
+      "default": "./src/webhooks/emit.ts"
+    },
+    "./webhooks/deployment-events": {
+      "types": "./src/webhooks/deployment-events.ts",
+      "import": "./src/webhooks/deployment-events.ts",
+      "default": "./src/webhooks/deployment-events.ts"
+    },
+    "./build-queue": {
+      "types": "./src/build-queue.ts",
+      "import": "./src/build-queue.ts",
+      "default": "./src/build-queue.ts"
+    },
+    "./builder": {
+      "types": "./src/builder.ts",
+      "import": "./src/builder.ts",
+      "default": "./src/builder.ts"
+    },
+    "./build-dispatch": {
+      "types": "./src/build-dispatch.ts",
+      "import": "./src/build-dispatch.ts",
+      "default": "./src/build-dispatch.ts"
+    },
+    "./github-pr-comment": {
+      "types": "./src/github-pr-comment.ts",
+      "import": "./src/github-pr-comment.ts",
+      "default": "./src/github-pr-comment.ts"
+    },
+    "./build-log-stream": {
+      "types": "./src/build-log-stream.ts",
+      "import": "./src/build-log-stream.ts",
+      "default": "./src/build-log-stream.ts"
+    },
+    "./install-manifests": {
+      "types": "./src/install-manifests.ts",
+      "import": "./src/install-manifests.ts",
+      "default": "./src/install-manifests.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@easel-sh/billing": "*",
+    "@easel-sh/database": "*",
+    "@easel-sh/pricing": "*",
+    "@easel-sh/sdk": "*",
+    "@paralleldrive/cuid2": "github:paralleldrive/cuid2",
+    "@trigger.dev/sdk": "4.4.6",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "vitest": "^4.1.9"
+  }
+}

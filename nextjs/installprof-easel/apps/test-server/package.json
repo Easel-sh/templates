@@ -1,0 +1,9 @@
+{
+  "name": "easel-sh-test-server",
+  "version": "1.0.0",
+  "description": "Test server for Easel.sh with cache testing",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

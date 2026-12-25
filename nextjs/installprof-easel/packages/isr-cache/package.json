@@ -1,0 +1,26 @@
+{
+  "name": "@easel-sh/isr-cache",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@bunny.net/storage-sdk": "^0.3.1",
+    "@easel-sh/bunny-storage": "*",
+    "@easel-sh/platform-cache-tags": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@easel-sh/insights-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web Analytics and Speed Insights browser scripts (@vercel/analytics and @vercel/speed-insights protocol), deployed as the insights-scripts project the edge proxies to.",
+  "dependencies": {
+    "web-vitals": "^6.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@typescript-eslint/eslint-plugin": "^8.61.1",
+    "@typescript-eslint/parser": "^8.61.1",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.0.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^9.39.4",
+    "jsdom": "^27.0.0",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

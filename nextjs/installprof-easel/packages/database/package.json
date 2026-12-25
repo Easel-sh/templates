@@ -1,0 +1,112 @@
+{
+  "name": "@easel-sh/database",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "zenstack": {
+    "schema": "./schema.zmodel",
+    "output": "./src/generated"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./client-queries": {
+      "types": "./src/client-queries.ts",
+      "default": "./src/client-queries.ts"
+    },
+    "./schema": {
+      "types": "./src/generated/schema.ts",
+      "default": "./src/generated/schema.ts"
+    },
+    "./query-client": {
+      "types": "./src/query-client.ts",
+      "default": "./src/query-client.ts"
+    },
+    "./function-cpu": {
+      "types": "./src/function-cpu.ts",
+      "import": "./src/function-cpu.ts",
+      "default": "./src/function-cpu.ts"
+    },
+    "./build-machine": {
+      "types": "./src/build-machine.ts",
+      "import": "./src/build-machine.ts",
+      "default": "./src/build-machine.ts"
+    },
+    "./deployment-urls": {
+      "types": "./src/deployment-urls.ts",
+      "import": "./src/deployment-urls.ts",
+      "default": "./src/deployment-urls.ts"
+    },
+    "./runtime-cache": {
+      "types": "./src/runtime-cache.ts",
+      "import": "./src/runtime-cache.ts",
+      "default": "./src/runtime-cache.ts"
+    },
+    "./queues": {
+      "types": "./src/queues.ts",
+      "import": "./src/queues.ts",
+      "default": "./src/queues.ts"
+    },
+    "./workflows": {
+      "types": "./src/workflows.ts",
+      "import": "./src/workflows.ts",
+      "default": "./src/workflows.ts"
+    },
+    "./schedules": {
+      "types": "./src/schedules.ts",
+      "import": "./src/schedules.ts",
+      "default": "./src/schedules.ts"
+    },
+    "./cron-secrets": {
+      "types": "./src/cron-secrets.ts",
+      "import": "./src/cron-secrets.ts",
+      "default": "./src/cron-secrets.ts"
+    },
+    "./workflow-keys": {
+      "types": "./src/workflow-keys.ts",
+      "import": "./src/workflow-keys.ts",
+      "default": "./src/workflow-keys.ts"
+    },
+    "./webhook-destination": {
+      "types": "./src/webhook-destination.ts",
+      "import": "./src/webhook-destination.ts",
+      "default": "./src/webhook-destination.ts"
+    },
+    "./secrets": {
+      "types": "./src/secrets/seal.ts",
+      "import": "./src/secrets/seal.ts",
+      "default": "./src/secrets/seal.ts"
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-kms": "^3.1070.0",
+    "@neondatabase/serverless": "^1.1.0",
+    "@tanstack/react-query": "^5.101.0",
+    "@zenstackhq/better-auth": "3.9.1",
+    "@zenstackhq/orm": "3.9.1",
+    "@zenstackhq/plugin-policy": "3.9.1",
+    "@zenstackhq/schema": "3.9.1",
+    "@zenstackhq/tanstack-query": "3.9.1",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/ws": "^8.18.1",
+    "@zenstackhq/cli": "3.9.1",
+    "dotenv": "^16.6.1",
+    "dotenv-cli": "^10.0.0",
+    "esbuild": "^0.25.5"
+  },
+  "peerDependencies": {
+    "@zenstackhq/server": "^3.9.1"
+  },
+  "peerDependenciesMeta": {
+    "@zenstackhq/server": {
+      "optional": true
+    }
+  }
+}

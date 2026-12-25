@@ -1,0 +1,22 @@
+{
+  "name": "@easel/github",
+  "version": "0.1.0",
+  "description": "GitHub API and auth utilities for Easel platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@easel/framework-detection": "*",
+    "@vercel/fs-detectors": "^5.19.1",
+    "jose": "^5.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "vitest": "^4.1.9"
+  },
+  "peerDependencies": {
+    "typescript": "^6 || ^7"
+  }
+}

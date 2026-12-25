@@ -1,0 +1,25 @@
+{
+  "name": "builds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Easel builds: each claimed deployment's build as a Workflow SDK run on Easel Workflows (docs/platform/builds-on-own-compute.md)",
+  "dependencies": {
+    "@easel/trigger": "*",
+    "@easel-sh/database": "*",
+    "@vercel/schedules": "0.0.3",
+    "next": "16.4.5",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "workflow": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

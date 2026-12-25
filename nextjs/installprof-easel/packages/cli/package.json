@@ -1,0 +1,42 @@
+{
+  "name": "easel-sh",
+  "version": "0.1.4",
+  "description": "Deploy and manage apps on Easel from your terminal.",
+  "keywords": [
+    "easel",
+    "deploy",
+    "hosting",
+    "cli"
+  ],
+  "homepage": "https://www.easel.sh/docs/cli",
+  "bugs": "https://github.com/Easel-sh/cli/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Easel-sh/cli.git"
+  },
+  "type": "module",
+  "bin": {
+    "easel": "dist/cli.js",
+    "easel-sh": "dist/cli.js"
+  },
+  "files": [
+    "dist/**/*.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@easel-sh/sdk": "^0.1.4",
+    "open": "^10.2.0",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/yargs": "^17.0.35",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

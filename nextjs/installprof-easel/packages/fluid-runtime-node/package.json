@@ -1,0 +1,7 @@
+{
+  "name": "@easel-sh/fluid-runtime-node",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Language-side Fluid IPC runtime for Node.js (speaks to fluid-parent / Function Router)"
+}
