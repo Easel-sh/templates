@@ -195,6 +195,14 @@ try {
   const LIVE = findLive();
   const cpuMax = read("/sys/fs/cgroup/cpu.max")?.trim();
   P(`node ${process.version}, nproc ${os.cpus().length}, availableParallelism ${os.availableParallelism()}, cpu.max ${cpuMax}, cpu ${os.cpus()[0]?.model}, MemTotal ${Math.round(os.totalmem() / 1e6)} MB, MemAvailable ${Math.round(memAvail() / 1e6)} MB, disk free ${(() => { try { const s = fs.statfsSync("/tmp"); return Math.round((s.bavail * s.bsize) / 1e9) + " GB"; } catch { return "?"; } })()}, live cli ${LIVE} sha1 ${LIVE ? createHash("sha1").update(fs.readFileSync(LIVE)).digest("hex") : "-"}`);
+  {
+    const k = ["dirty_ratio", "dirty_background_ratio", "dirty_bytes", "dirty_background_bytes", "dirty_expire_centisecs", "dirty_writeback_centisecs"];
+    const vals = k.map((n) => `${n}=${(read(`/proc/sys/vm/${n}`) || "?").trim()}`).join(" ");
+    let writable = "no";
+    try { fs.accessSync("/proc/sys/vm/dirty_ratio", fs.constants.W_OK); writable = "yes"; } catch {}
+    const mounts = (read("/proc/mounts") || "").split("\n").filter((l) => / (\/|\/tmp|\/home\/easel\S*) /.test(l)).join(" ; ");
+    P(`uid ${process.getuid?.()} vm: ${vals}; /proc/sys/vm writable: ${writable}; swap: ${(read("/proc/meminfo") || "").match(/SwapTotal:\s+(\d+)/)?.[1]} kB; mounts: ${mounts}`);
+  }
   if (!LIVE) throw new Error("no build-tools cli found");
   const base = { ...process.env };
   delete base.NODE_ENV;
