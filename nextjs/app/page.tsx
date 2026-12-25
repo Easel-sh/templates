@@ -44,3 +44,4 @@ export default function Home() {
 // bench matrix warm 2 2026-12-25T00:59:03Z
 // bench iad1 warm s1 2026-12-25T03:04:40Z
 // bench iad1 warm s2 2026-12-25T03:06:35Z
+// bench iad1 warm s3 (rerun s1) 2026-12-25T03:18:26Z
