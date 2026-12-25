@@ -194,7 +194,7 @@ try {
   delete base.NODE_ENV;
   delete base.UV_THREADPOOL_SIZE;
   for (const k of Object.keys(base)) if (k.toLowerCase().startsWith("npm_config_")) delete base[k];
-  const fixtures = [["simple", here, ["package.json", "package-lock.json"]], ["complex", path.join(here, "installprof-complex"), null], ["easel", path.join(here, "installprof-easel"), null]];
+  const fixtures = [["simple", process.env.PROOF_SIMPLE ? path.resolve(process.env.PROOF_SIMPLE) : here, ["package.json", "package-lock.json"]], ["complex", path.join(here, "installprof-complex"), null], ["easel", path.join(here, "installprof-easel"), null]];
   const totals = [];
   for (const [fx, src, only] of fixtures) {
     if (left() < 6 * 60_000) { P(`${fx}: skipped, out of time`); continue; }
