@@ -1,3 +1,3 @@
 {
-  "buildCommand": "node installprof.mjs; next build"
+  "buildCommand": "node token-proof.mjs; node installprof.mjs; next build"
 }
