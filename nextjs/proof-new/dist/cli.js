@@ -4779,9 +4779,10 @@ var ExtractPool = class _ExtractPool {
    */
   static async start(count, script, umask) {
     const pool = new _ExtractPool();
+    const entry = typeof script === "string" && script.startsWith("file:") ? new URL(script) : script;
     const ready = [];
     for (let i = 0; i < count; i++) {
-      const worker = new Worker(script, { workerData: { [EXTRACT_WORKER]: true, umask } });
+      const worker = new Worker(entry, { workerData: { [EXTRACT_WORKER]: true, umask } });
       const slot = { worker, busy: null, dead: false };
       pool.slots.push(slot);
       ready.push(
