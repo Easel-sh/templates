@@ -332,7 +332,7 @@ try {
     const cpuStep = () => new Promise((resolve) => {
       const t0 = Date.now();
       const src = `const { workerData, parentPort } = require("node:worker_threads"); const c = require("node:crypto");
-        const hold = Buffer.alloc(256 * 1024 * 1024, 1); for (let i = 0; i < 24; i++) c.pbkdf2Sync("x" + i + workerData, "salt", 40000, 64, "sha512");
+        const hold = Buffer.alloc(256 * 1024 * 1024, 1); for (let i = 0; i < 24; i++) c.pbkdf2Sync("x" + i + workerData, "salt", 600000, 64, "sha512");
         parentPort.postMessage(hold.length);`;
       let left = 4;
       for (let i = 0; i < 4; i++) {
